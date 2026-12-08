@@ -105,3 +105,26 @@ public class MainActivity extends Activity {
         } catch (Exception ignored) {
         }
     }
+private String appName(PackageManager pm, int uid) {
+        String[] pkgs = pm.getPackagesForUid(uid);
+        if (pkgs != null && pkgs.length > 0) {
+            try {
+                return pm.getApplicationLabel(pm.getApplicationInfo(pkgs[0], 0)).toString();
+            } catch (Exception e) {
+                return pkgs[0];
+            }
+        }
+        return "System (uid " + uid + ")";
+    }
+
+    private static String fmt(long bytes) {
+        double mb = bytes / (1024.0 * 1024.0);
+        if (mb >= 1024) return String.format(Locale.US, "%8.2f GB", mb / 1024.0);
+        return String.format(Locale.US, "%8.1f MB", mb);
+    }
+
+    private static String pad(String s, int width) {
+        if (s.length() > width) s = s.substring(0, width - 1) + "...";
+        return String.format("%-" + width + "s", s);
+    }
+}
