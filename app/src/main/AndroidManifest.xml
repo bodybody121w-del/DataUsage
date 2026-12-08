@@ -4,7 +4,7 @@
    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <application
         android:label="Data Usage"
-        android:icon="@android:drawable/sym_def_app_icon"
+        android:icon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.Material.Light">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
